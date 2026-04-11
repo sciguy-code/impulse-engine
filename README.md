@@ -1,2 +1,2 @@
-# impulse-engine
+# impulse
 A custom physics engine (build in progress)
