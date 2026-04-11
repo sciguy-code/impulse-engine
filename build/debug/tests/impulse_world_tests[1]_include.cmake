@@ -1,0 +1,5 @@
+if(EXISTS "/Users/sagnikbiswas/Project/impulse/build/debug/tests/impulse_world_tests[1]_tests.cmake")
+  include("/Users/sagnikbiswas/Project/impulse/build/debug/tests/impulse_world_tests[1]_tests.cmake")
+else()
+  add_test(impulse_world_tests_NOT_BUILT impulse_world_tests_NOT_BUILT)
+endif()

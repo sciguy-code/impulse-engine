@@ -1,0 +1,19 @@
+{
+  "name": "impulse",
+  "version": "1.0.0",
+  "description": "Production-grade 3D physics engine",
+  "license": "MIT",
+  "dependencies": [
+    "gtest",
+    "benchmark",
+    "xxhash"
+  ],
+  "features": {
+    "tracy": {
+      "description": "Tracy profiler integration",
+      "dependencies": [
+        "tracy"
+      ]
+    }
+  }
+}

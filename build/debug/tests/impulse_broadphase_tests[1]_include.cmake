@@ -1,0 +1,5 @@
+if(EXISTS "/Users/sagnikbiswas/Project/impulse/build/debug/tests/impulse_broadphase_tests[1]_tests.cmake")
+  include("/Users/sagnikbiswas/Project/impulse/build/debug/tests/impulse_broadphase_tests[1]_tests.cmake")
+else()
+  add_test(impulse_broadphase_tests_NOT_BUILT impulse_broadphase_tests_NOT_BUILT)
+endif()

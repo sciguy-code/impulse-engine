@@ -1,0 +1,113 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 26,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "default",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "Debug",
+            "inherits": "default",
+            "displayName": "Debug",
+            "description": "Debug build with assertions and debug symbols",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "Release",
+            "inherits": "default",
+            "displayName": "Release",
+            "description": "Optimised release build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "RelWithDebInfo",
+            "inherits": "default",
+            "displayName": "Release with Debug Info",
+            "description": "Optimised build with debug symbols",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "Sanitize",
+            "inherits": "default",
+            "displayName": "Sanitize (ASAN + UBSAN)",
+            "description": "Debug build with AddressSanitizer and UndefinedBehaviorSanitizer",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "IMPULSE_ENABLE_SANITIZERS": "ON"
+            }
+        },
+        {
+            "name": "TSan",
+            "inherits": "default",
+            "displayName": "ThreadSanitizer",
+            "description": "Debug build with ThreadSanitizer",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "IMPULSE_ENABLE_TSAN": "ON"
+            }
+        },
+        {
+            "name": "Deterministic",
+            "inherits": "default",
+            "displayName": "Deterministic",
+            "description": "Deterministic mode — no threading, strict FP",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "IMPULSE_DETERMINISTIC": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "Debug",
+            "configurePreset": "Debug"
+        },
+        {
+            "name": "Release",
+            "configurePreset": "Release"
+        },
+        {
+            "name": "RelWithDebInfo",
+            "configurePreset": "RelWithDebInfo"
+        },
+        {
+            "name": "Sanitize",
+            "configurePreset": "Sanitize"
+        },
+        {
+            "name": "TSan",
+            "configurePreset": "TSan"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "Debug",
+            "configurePreset": "Debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "Sanitize",
+            "configurePreset": "Sanitize",
+            "output": {
+                "outputOnFailure": true
+            }
+        }
+    ]
+}
